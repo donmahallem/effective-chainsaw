@@ -33,7 +33,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # The repository names its objects by SHA-256, which actions/checkout cannot fetch
+      - name: Check out
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch --quiet --depth 1 origin "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -54,7 +63,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      # The repository names its objects by SHA-256, which actions/checkout cannot fetch
+      - name: Check out
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch --quiet --depth 1 origin "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -75,7 +93,16 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      # The repository names its objects by SHA-256, which actions/checkout cannot fetch
+      - name: Check out
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch --quiet --depth 1 origin "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -96,7 +123,16 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      # The repository names its objects by SHA-256, which actions/checkout cannot fetch
+      - name: Check out
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch --quiet --depth 1 origin "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -115,7 +151,16 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
+      # The repository names its objects by SHA-256, which actions/checkout cannot fetch
+      - name: Check out
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch --quiet --depth 1 origin "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -138,7 +183,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      # The repository names its objects by SHA-256, which actions/checkout cannot fetch
+      - name: Check out
+        working-directory: .
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          git init --quiet --object-format=sha256 .
+          git remote add origin "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}"
+          git fetch --quiet --depth 1 origin "${GITHUB_REF}"
+          git checkout --quiet --detach FETCH_HEAD
       - name: Build all stages
         run: docker build --build-arg REVISION="${GITHUB_SHA}" --tag findings-tracker:ci .
       - name: The image starts and has no pip
